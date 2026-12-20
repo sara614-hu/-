@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微光烘焙所｜手作麵包與餅乾</title>
+  <meta name="description" content="每日現烤手作麵包與減糖餅乾，天然發酵、單純原料、溫暖直送。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #faf6f0;
+      --paper: #fffdf8;
+      --wheat: #c8a27a;
+      --cocoa: #6f4e37;
+      --orange: #d97742;
+      --ink: #34271f;
+      --muted: #7a685d;
+      --line: #e8ddcf;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Noto Serif TC", serif;
+    }
+
+    .announcement {
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: var(--cocoa);
+      color: #fffaf2;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    header {
+      position: absolute;
+      z-index: 10;
+      left: 0;
+      right: 0;
+      height: 82px;
+      border-bottom: 1px solid rgba(255, 255, 255, .35);
+      color: #fff;
+    }
+
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Noto Serif TC", serif;
+      font-size: 20px;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: "Noto Serif TC", serif;
+      letter-spacing: .12em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .22em;
+      opacity: .85;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 34px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    nav a {
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -8px;
+      height: 1px;
+      background: #fff;
+      transition: .25s;
+    }
+
+    nav a:hover::after {
+      right: 0;
+    }
+
+    .cart {
+      min-width: 92px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(45, 31, 21, .74) 0%, rgba(45, 31, 21, .42) 48%, rgba(45, 31, 21, .08) 100%),
+        url("img/bakery-hero.jpg") center 48% / cover;
+    }
+
+    .hero-content {
+      position: relative;
+      padding-top: 68px;
+    }
+
+    .hero h1 {
+      max-width: 690px;
+      margin: 22px 0 20px;
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 1.12;
+      letter-spacing: .04em;
+      font-weight: 600;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin: 0 0 34px;
+      font-size: 17px;
+      line-height: 1.9;
+      opacity: .94;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      height: 48px;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--orange);
+      background: var(--orange);
+      color: #fff;
+      font-size: 14px;
+      transition: .22s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(111, 78, 55, .18);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, .7);
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .features {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature {
+      min-height: 150px;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 28px 38px;
+      border-right: 1px solid var(--line);
+    }
+
+    .feature:last-child {
+      border-right: 0;
+    }
+
+    .feature-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid var(--wheat);
+      display: grid;
+      place-items: center;
+      color: var(--cocoa);
+      font-family: "Noto Serif TC", serif;
+      font-size: 24px;
+    }
+
+    .feature h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .about {
+      padding: 110px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 78px;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .about-photo::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      bottom: -18px;
+      width: 72%;
+      height: 72%;
+      border: 1px solid var(--wheat);
+      z-index: -1;
+    }
+
+    .about-copy h2 {
+      margin: 18px 0 24px;
+      font-size: 44px;
+      line-height: 1.35;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .signature {
+      margin-top: 26px;
+      color: var(--cocoa);
+      font-family: "Noto Serif TC", serif;
+      font-size: 18px;
+    }
+
+    .shop {
+      padding: 100px 0 110px;
+      background: #f3ede3;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      margin: 14px 0 0;
+      font-size: 42px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab.active {
+      color: var(--cocoa);
+      border-bottom-color: var(--cocoa);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .card-image {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.04);
+    }
+
+    .tag {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      padding: 6px 10px;
+      background: rgba(250, 246, 240, .94);
+      color: var(--cocoa);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .card-body {
+      min-height: 190px;
+      padding: 22px 24px 24px;
+    }
+
+    .card-body h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .card-body p {
+      min-height: 54px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      color: var(--cocoa);
+      font-family: "Noto Serif TC", serif;
+      font-size: 18px;
+    }
+
+    .add {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cocoa);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .add:hover,
+    .add.added {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .gift {
+      padding: 90px 0;
+      background: var(--cream);
+    }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      min-height: 420px;
+      background: var(--cocoa);
+      color: #fff;
+    }
+
+    .gift-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gift-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 55px 70px;
+    }
+
+    .gift-copy h2 {
+      margin: 16px 0 18px;
+      font-size: 38px;
+    }
+
+    .gift-copy p {
+      max-width: 540px;
+      margin: 0 0 26px;
+      color: #efe4d6;
+      line-height: 1.9;
+    }
+
+    footer {
+      background: #3e3027;
+      color: #eee5da;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      padding: 58px 0 46px;
+    }
+
+    .footer-grid h3 {
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      color: #cbbdab;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .footer-grid a {
+      display: block;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      padding: 16px 0;
+      text-align: center;
+      color: #bba995;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        width: min(100% - 32px, 1180px);
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        min-height: 620px;
+      }
+
+      .feature-grid,
+      .about-grid,
+      .products,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature:nth-child(2) {
+        border-right: 0;
+      }
+
+      .feature:nth-child(3) {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--line);
+      }
+
+      .about-grid {
+        gap: 38px;
+      }
+
+      .about-photo img {
+        height: 420px;
+      }
+
+      .gift-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gift-image {
+        height: 330px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .announcement {
+        height: 30px;
+        font-size: 10px;
+      }
+
+      header,
+      .nav {
+        height: 68px;
+      }
+
+      .brand-text span,
+      .cart {
+        display: none;
+      }
+
+      .hero {
+        min-height: 590px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .actions {
+        flex-direction: column;
+        width: 180px;
+      }
+
+      .feature-grid,
+      .about-grid,
+      .products,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .feature:nth-child(3) {
+        grid-column: auto;
+        border-top: 0;
+      }
+
+      .about {
+        padding: 70px 0;
+      }
+
+      .about-photo img {
+        height: 360px;
+      }
+
+      .about-copy h2,
+      .section-heading h2 {
+        font-size: 34px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .tabs {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .shop {
+        padding: 70px 0;
+      }
+
+      .card-image {
+        height: 260px;
+      }
+
+      .gift {
+        padding: 60px 0;
+      }
+
+      .gift-copy {
+        padding: 42px 28px;
+      }
+
+      .gift-copy h2 {
+        font-size: 32px;
+      }
+
+      .footer-grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">滿 NT$1,200 即享全台常溫宅配免運</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">微</span>
+        <span class="brand-text"><strong>微光烘焙所</strong><span>DAILY BAKERY</span></span>
+      </a>
+      <nav aria-label="主要導覽">
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#shop">商品選購</a></li>
+          <li><a href="#gift">季節禮盒</a></li>
+          <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+      </nav>
+      <a class="cart" href="#shop">購物車 <span id="cart-count">(0)</span></a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow" style="color:#fff">BAKED WITH TIME</div>
+      <h1>每天現烤的溫柔，把剛出爐的香氣帶回家</h1>
+      <p>嚴選天然發酵老麵與法國發酵奶油，手作無添加的麵包與餅乾，陪你度過每個需要被療癒的早晨與午後。</p>
+      <div class="actions">
+        <a class="btn" href="#shop">立即選購</a>
+        <a class="btn btn-outline" href="#gift">看看本週菜單</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="品牌特色">
+    <div class="container feature-grid">
+      <article class="feature">
+        <div class="feature-icon">日</div>
+        <div>
+          <h3>每日新鮮現烤</h3>
+          <p>接單後現製，不囤放、不冷凍。</p>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">粉</div>
+        <div>
+          <h3>嚴選單純原料</h3>
+          <p>進口麵粉、發酵奶油與天然海鹽。</p>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">少</div>
+        <div>
+          <h3>減糖無負擔配方</h3>
+          <p>保留食材本身的自然甜香。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-photo">
+        <img src="img/bakery-about.jpg" alt="剛出爐的手作麵包">
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">OUR STORY</div>
+        <h2>慢一點，才能烤出真正的麥香</h2>
+        <p>我們相信好的烘焙不需要繁複的裝飾，只要把時間交給發酵，把用心放進每一次揉麵。從選粉、低溫熟成到掌握出爐的黃金一分鐘，每一顆麵包、每一片餅乾都堅持無化學香精、無人工添加物，只留給你最純粹、越嚼越香的日常滋味。</p>
+        <div class="signature">微光烘焙所，為日常留下一點餘香。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">DAILY SELECTION</div>
+          <h2>今日精選</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button">全部</button>
+          <button class="tab" type="button">手作麵包</button>
+          <button class="tab" type="button">手作餅乾</button>
+        </div>
+      </div>
+      <div class="products">
+        <article class="card">
+          <div class="card-image">
+            <img src="img/bakery-croissant.jpg" alt="海鹽奶油捲">
+            <span class="tag">招牌</span>
+          </div>
+          <div class="card-body">
+            <h3>海鹽奶油捲</h3>
+            <p>外層微酥焦香，內裡柔韌帶點奶香，淡淡海鹽鹹味令人停不下來。</p>
+            <div class="card-foot"><span class="price">NT$ 95</span><button class="add" type="button"
+                aria-label="加入海鹽奶油捲">＋</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <img src="img/bakery-hero.jpg" alt="核桃蔓越莓歐包">
+            <span class="tag">健康歐包</span>
+          </div>
+          <div class="card-body">
+            <h3>核桃蔓越莓歐包</h3>
+            <p>低溫發酵的麥香麵團，揉入烤香核桃與微酸蔓越莓，層次豐富。</p>
+            <div class="card-foot"><span class="price">NT$ 180</span><button class="add" type="button"
+                aria-label="加入核桃蔓越莓歐包">＋</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <img src="img/bakery-toast.jpg" alt="蜂蜜生吐司">
+            <span class="tag">每日限量</span>
+          </div>
+          <div class="card-body">
+            <h3>蜂蜜生吐司</h3>
+            <p>細緻拉絲的綿密口感，加入天然百花蜜，單吃就十分迷人。</p>
+            <div class="card-foot"><span class="price">NT$ 210</span><button class="add" type="button"
+                aria-label="加入蜂蜜生吐司">＋</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift" id="gift">
+    <div class="container gift-grid">
+      <div class="gift-image">
+        <img src="img/bakery-cookies.jpg" alt="季節手作餅乾禮盒">
+      </div>
+      <div class="gift-copy">
+        <div class="eyebrow" style="color:#dcae7f">SEASONAL GIFT</div>
+        <h2>慢烤時光，送給重要的人</h2>
+        <p>常溫餅乾鐵盒與季節限定口味，適合伴手禮、節慶與回訪驚喜。晨間午茶自由配組合，任選 3 款麵包＋2 袋餅乾享組合優惠。</p>
+        <a class="btn" href="#shop">查看禮盒與組合</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h3>微光烘焙所</h3>
+        <p>每日手工揉製、天然老麵發酵，無添加的暖心麵包與減糖餅乾，陪伴你平凡而美好的每一天。</p>
+      </div>
+      <div>
+        <h3>選購</h3><a href="#shop">手作麵包</a><a href="#shop">手作餅乾</a><a href="#gift">季節禮盒</a>
+      </div>
+      <div>
+        <h3>營業資訊</h3>
+        <p>營業時間｜Tue—Sun 08:00—18:00<br>電話｜04 2234 5678<br>地址｜台中市西區微光街 18 號</p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 微光烘焙所 ／ DAILY BAKERY</div>
+  </footer>
+
+  <script>
+    let count = 0;
+    document.querySelectorAll('.add').forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (!button.classList.contains('added')) {
+          count += 1;
+          button.classList.add('added');
+          button.textContent = '✓';
+          document.getElementById('cart-count').textContent = '(' + count + ')';
+        }
+      });
+    });
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (item) { item.classList.remove('active'); });
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
